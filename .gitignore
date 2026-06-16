@@ -1,0 +1,37 @@
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Environments (keep the lockfiles, ignore the installed envs)
+renv/library/
+renv/local/
+renv/staging/
+.conda/
+env/
+
+# Data — do not commit large or raw data; commit the accessions manifest instead
+data/raw/
+data/processed/
+*.gz
+*.bam
+*.fastq
+# keep: data/accessions.tsv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local state (keep agents/rules/commands; ignore local session state)
+.claude/state/
+.claude/*.local.md

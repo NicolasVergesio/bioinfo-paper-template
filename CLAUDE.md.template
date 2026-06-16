@@ -1,0 +1,67 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code when working with code in this repository.
+
+> Copy this to `CLAUDE.md` at your project root and fill in the [PLACEHOLDERS],
+> or run `/init-project` to have it filled by interview.
+
+**Project:** [YOUR PROJECT TITLE]
+**Language:** [e.g. R (primary), with Quarto notebooks]
+**Field:** [YOUR FIELD]
+**Target venue:** [e.g. Nature family] (see `.claude/rules/journal-profile.md`)
+
+---
+
+## Project standards — read these first
+
+Before planning, writing code, analysing data, or reviewing anything, read the
+rules in `.claude/rules/`. They define how work in this repository must be done:
+
+- `domain-profile.md` — field, target journals, databases (record version/release),
+  methods, analysis-design conventions.
+- `stats-rigor.md` — test selection, multiple-testing correction, effect sizes,
+  sample sizes, tool/method confounds, and the [verified]/[inferred] evidence rule.
+- `repro-provenance.md` — every number traces to a script and a versioned input;
+  environments locked; analyses deterministic.
+- `bioinformatics-footguns.md` — coordinate systems, strand, join cardinality,
+  reference-build consistency, provenance tagging.
+- `journal-profile.md` — per-journal submission requirements.
+- `review-gate.md` — how review findings convert to a pass/fail verdict.
+
+Review agents live in `.claude/agents/` (`stats-referee`, `biology-referee`,
+`repro-referee`). They are read-only. Invoke the full review with `/review <file>`.
+
+---
+
+## Architecture and Data Flow
+
+[Describe your pipeline stages, the notebooks/scripts, and the key inputs and
+intermediate files. Keep this current — it is what Claude reads to understand the
+project.]
+
+---
+
+## Code Conventions
+
+[Your conventions: path handling, seeds, large-file reading, figure formats,
+default statistical tests. Statistical reporting must satisfy
+`.claude/rules/stats-rigor.md`.]
+
+---
+
+## Review workflow
+
+Specialised read-only agents in `.claude/agents/`. Run `/review <file>` on a
+notebook, results section, or manuscript draft before considering it done:
+
+| Agent | Reviews |
+|-------|---------|
+| `stats-referee` | test choice, multiple-testing correction, effect sizes, n, tool/method confounds |
+| `biology-referee` | mechanistic plausibility, literature consistency, novelty framing, over-claiming |
+| `repro-referee` | number→script traceability, accessions+versions, lockfiles, determinism |
+
+---
+
+## Current Project State
+
+[A small table of components, their location, and status. Update as you go.]
